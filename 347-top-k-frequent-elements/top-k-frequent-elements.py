@@ -1,19 +1,19 @@
 class Solution(object):
     def topKFrequent(self, nums, k):
-        count = {}
+        
+        s = {}
 
-        for n in nums:
-            count[n] = 1 + count.get(n, 0)
-
-        freq = [[] for _ in range(len(nums) + 1)]
-
-        for n, c in count.items():
-            freq[c].append(n)
+        for i in nums:
+            if i in s:
+                s[i] += 1
+            else:
+                s[i] = 1
 
         res = []
 
-        for i in range(len(freq)-1, 0, -1):
-            for n in freq[i]:
-                res.append(n)
-                if len(res) == k:
-                    return res
+        for _ in range(k):
+            max_key = max(s, key=s.get)
+            res.append(max_key)
+            s[max_key] = -1
+        
+        return res
