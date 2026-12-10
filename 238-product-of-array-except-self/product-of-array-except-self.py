@@ -1,7 +1,7 @@
 class Solution(object):
     def productExceptSelf(self, nums):
-        l = [1 for _ in range(len(nums))]
-        r = [1 for _ in range(len(nums))]
+        l = [1] * len(nums)
+        r = [1] * len(nums)
         l[0] = 1
         r[len(nums)-1] = 1
 
