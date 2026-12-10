@@ -5,14 +5,11 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        num_to_index = {}
+        
+        d = {}
 
         for i, num in enumerate(nums):
-            complement = target - num
-
-            if complement in num_to_index:
-                return [num_to_index[complement], i]
+            if target - num in d:
+                return [d[target-num], i]
             
-            num_to_index[num] = i
-
-        return []
+            d[num] = i
