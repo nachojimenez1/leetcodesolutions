@@ -3,7 +3,7 @@ class Solution(object):
         d = {}
 
         for s in strs:
-            ss = str(sorted(s))
+            ss = "".join(sorted(s))
             if ss in d:
                 d[ss].append(s)
             else:
