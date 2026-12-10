@@ -9,9 +9,4 @@ class Solution(object):
             else:
                 d[ss] = [s]
         
-        res = []
-
-        for l in d.values():
-            res.append(l)
-        
-        return res
+        return list(d.values())
