@@ -3,10 +3,11 @@ class Solution(object):
         d = {}
 
         for s in strs:
-            if str(sorted(s)) in d:
-                d[str(sorted(s))].append(s)
+            ss = str(sorted(s))
+            if ss in d:
+                d[ss].append(s)
             else:
-                d[str(sorted(s))] = [s]
+                d[ss] = [s]
         
         res = []
 
