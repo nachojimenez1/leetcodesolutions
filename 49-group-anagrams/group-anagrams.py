@@ -11,7 +11,7 @@ class Solution(object):
         
         res = []
 
-        for l in d:
-            res.append(d[l])
+        for l in d.values():
+            res.append(l)
         
         return res
