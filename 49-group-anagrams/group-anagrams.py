@@ -2,12 +2,15 @@ class Solution(object):
     def groupAnagrams(self, strs):
         d = {}
 
-        for word in strs:
-            key = "".join(sorted(word))
-
-            if key in d:
-                d[key].append(word)
+        for s in strs:
+            if str(sorted(s)) in d:
+                d[str(sorted(s))].append(s)
             else:
-                d[key] = [word]
+                d[str(sorted(s))] = [s]
+        
+        res = []
 
-        return list(d.values())
+        for l in d:
+            res.append(d[l])
+        
+        return res
